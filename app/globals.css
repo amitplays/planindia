@@ -1,26 +1,743 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Plan India — design system.
+  A restrained, editorial luxury palette: warm ivory paper, deep ink,
+  a single brass/marigold accent, and a deep wine for rare emphasis.
+*/
+
+@theme {
+  /* Surfaces */
+  --color-ivory: #faf7f1;
+  --color-cream: #f4efe5;
+  --color-sand: #ece4d6;
+  --color-line: #e4dccd;
+
+  /* Ink + text */
+  --color-ink: #1b1813;
+  --color-charcoal: #2a241d;
+  --color-slate: #6c6357;
+  --color-mist: #9a9183;
+
+  /* Accents */
+  --color-gold: #a87b3d;
+  --color-goldlight: #c69a5a;
+  --color-wine: #6c2a36;
+  --color-sage: #7d8a6f;
+
+  /* Typography */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.08;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: #fff;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sand);
+    border-radius: 999px;
+    border: 2px solid var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-mist);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Layout container — consistent gutters across every page */
+  .container-rh {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .container-tight {
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  /* Section vertical rhythm — one source of truth */
+  .section-y {
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  /* Eyebrow / kicker label */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--color-gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .eyebrow.is-centered::before {
+    display: none;
+  }
+
+  /* Display headings scale */
+  .h-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
+    font-weight: 400;
+  }
+
+  .lede {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.7;
+    color: var(--color-slate);
+    font-weight: 300;
+  }
+
+  /* Buttons — architectural, couture, with a quiet gold sweep on hover */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1rem 1.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.5s var(--ease-out), border-color 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  /* the sweep */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .btn:hover::after {
+    transform: scaleX(1);
+  }
+  .btn svg {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    color: #fff;
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: #fff;
+  }
+  .btn-gold::after {
+    background: var(--color-ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line);
+  }
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: var(--color-gold);
+  }
+  .btn-on-dark {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  .btn-on-dark:hover {
+    color: #fff;
+  }
+  .btn-ghost-on-dark {
+    background: transparent;
+    color: var(--color-ivory);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .btn-ghost-on-dark:hover {
+    color: var(--color-ink);
+  }
+  .btn-ghost-on-dark::after {
+    background: var(--color-ivory);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn:disabled::after {
+    display: none;
+  }
+
+  /* Signature text link with an animated gold underline */
+  .link-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    padding-bottom: 2px;
+  }
+  .link-cta::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .link-cta:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .link-cta svg {
+    color: var(--color-gold);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .link-cta:hover svg {
+    transform: translateX(4px);
+  }
+  .link-cta.on-dark {
+    color: var(--color-ivory);
+  }
+
+  /* ── Editorial system ── */
+
+  /* Ruled section marker, e.g. “NO. 01 — THE INTRODUCTION” */
+  .section-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  .section-no::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  /* Plate caption — like a museum or book figure */
+  .plate-cap {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Big faint folio numeral */
+  .folio {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 0.8;
+    font-feature-settings: "lnum" 1;
+  }
+
+  /* Masthead rule across the top of the volume */
+  .masthead {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  /* Drop-cap for editorial lead paragraphs */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 3.6em;
+    line-height: 0.74;
+    padding: 0.05em 0.12em 0 0;
+    color: var(--color-gold);
+  }
+}
+
+@layer utilities {
+  /* faint laid-paper grain for editorial surfaces */
+  .paper {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(27, 24, 19, 0.015) 0,
+        rgba(27, 24, 19, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+  }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: var(--color-line);
+    border: 0;
+  }
+
+  /* Inputs */
+  .field {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--color-ink);
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .field::placeholder {
+    color: var(--color-mist);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(168, 123, 61, 0.12);
+  }
+  .field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    margin-bottom: 0.55rem;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal — applied by the Reveal client component */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Subtle continuous shimmer for the brand mark / accents */
+  @keyframes rh-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .animate-float {
+    animation: rh-float 6s ease-in-out infinite;
+  }
+
+  /* Slow cinematic Ken-Burns drift for hero/feature imagery */
+  @keyframes rh-kenburns {
+    from {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.16) translate3d(-1.5%, -1.5%, 0);
+    }
+  }
+  .kenburns {
+    animation: rh-kenburns 24s ease-out forwards;
+    transform-origin: 60% 40%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kenburns {
+      animation: none;
+    }
+  }
+
+  /* slow scroll-cue line */
+  @keyframes rh-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+  .animate-cue {
+    animation: rh-cue 2.6s ease-in-out infinite;
+  }
+
+  /* Hide scrollbar on horizontal carousels while keeping scroll */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     HERO — "the folio cover"
+     A type-led editorial cover: a brass frame drawing in, a serif
+     title rising line-by-line from behind clip masks (with a blur
+     settle), a self-drawing gold rule, faint film grain, and a slow
+     scroll-driven parallax on the single framed plate. Pure CSS,
+     compositor-only, no dependencies. Collapses under reduced-motion.
+     ─────────────────────────────────────────────────────────── */
+
+  /* brass cover frame draws in */
+  @keyframes rh-frame-in {
+    from {
+      opacity: 0;
+      transform: scale(1.014);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .hero-frame {
+    animation: rh-frame-in 1.5s var(--ease-out) both;
+  }
+
+  /* line-by-line serif reveal: each line is a clip mask; the inner
+     span rises from below, settling out of a soft blur */
+  .hero-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+    clip-path: inset(-0.04em 0 -0.02em 0);
+  }
+  .hero-mask > span {
+    display: block;
+    transform: translateY(116%);
+    opacity: 0;
+    animation: rh-line-rise 1.15s var(--ease-out) forwards;
+  }
+
+  /* ── the living image stage: cinematic plates cross-fading on a
+     slow loop, each drifting with a continuous ken-burns ── */
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-plate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.08);
+    animation: rh-stage-fade 32s var(--ease-out) infinite,
+      rh-stage-pan 32s ease-in-out infinite;
+  }
+  .hero-plate > * {
+    height: 100%;
+    width: 100%;
+  }
+  .hero-plate img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  @keyframes rh-stage-fade {
+    0% { opacity: 0; }
+    3% { opacity: 1; }
+    22% { opacity: 1; }
+    27% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes rh-stage-pan {
+    0% { transform: scale(1.04) translate3d(0, 0, 0); }
+    27% { transform: scale(1.13) translate3d(-1.5%, -1.5%, 0); }
+    100% { transform: scale(1.13) translate3d(-1.5%, -1.5%, 0); }
+  }
+  @keyframes rh-line-rise {
+    from {
+      transform: translateY(116%);
+      filter: blur(9px);
+      opacity: 0;
+    }
+    55% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(0);
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
+
+  /* self-drawing gold rule */
+  @keyframes rh-rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .hero-rule {
+    transform-origin: left;
+    animation: rh-rule-draw 1.1s var(--ease-out) 0.5s both;
+  }
+
+  /* a quiet element fade-and-settle, for the lede / actions / footer */
+  @keyframes rh-settle {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-settle {
+    opacity: 0;
+    animation: rh-settle 1s var(--ease-out) forwards;
+  }
+
+  /* the scattered cover plates fading + settling in */
+  @keyframes rh-plate-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  .cover-plate-in {
+    opacity: 0;
+    animation: rh-plate-in 1.2s var(--ease-out) 0.5s forwards;
+  }
+
+  /* each print rests at a tilt; on hover it slides aside, then straightens
+     and lifts to the top of the pile rather than popping up all at once */
+  .cover-tilt {
+    transform: rotate(var(--rest-rot, 0deg));
+    transform-origin: center;
+    transition: transform 0.55s var(--ease-out);
+    will-change: transform;
+  }
+  .cover-tilt.is-lifted {
+    animation: rh-card-reveal 0.6s var(--ease-out) forwards;
+  }
+  @keyframes rh-card-reveal {
+    0% {
+      transform: rotate(var(--rest-rot, 0deg)) translate(0, 0) scale(1);
+    }
+    48% {
+      transform: rotate(0deg) translate(var(--step-x, 0px), -8px) scale(1.04);
+    }
+    100% {
+      transform: rotate(0deg) translate(0, -16px) scale(1.07);
+    }
+  }
+
+  /* the Plan India diamond, carried as the cursor across the cover.
+     a soft ivory halo keeps the gold mark legible over imagery */
+  .cover-cursor,
+  .cover-cursor * {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23faf7f1' stroke-width='3.4' opacity='0.9'%3E%3Cpath d='M6 3h12l4 6-10 13L2 9z'/%3E%3Cpath d='M2 9h20'/%3E%3Cpath d='M8 3 6 9l6 13 6-13-2-6'/%3E%3C/g%3E%3Cg stroke='%23a87b3d' stroke-width='1.5'%3E%3Cpath d='M6 3h12l4 6-10 13L2 9z'/%3E%3Cpath d='M2 9h20'/%3E%3Cpath d='M8 3 6 9l6 13 6-13-2-6'/%3E%3C/g%3E%3C/svg%3E")
+        15 15,
+      auto;
+  }
+
+  /* faint film grain — baked SVG turbulence, stepped for a live shimmer */
+  .hero-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: rh-grain 0.7s steps(4) infinite;
+  }
+  @keyframes rh-grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(-2%, -2%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* scroll-driven parallax drift on the framed plate (where supported) */
+  @keyframes rh-parallax {
+    from { transform: translateY(-3.5%); }
+    to { transform: translateY(5.5%); }
+  }
+  @supports (animation-timeline: view()) {
+    .hero-parallax {
+      animation: rh-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-frame,
+    .hero-rule,
+    .hero-settle,
+    .hero-mask > span,
+    .hero-grain::after,
+    .hero-parallax,
+    .hero-plate,
+    .cover-plate-in,
+    .cover-tilt.is-lifted {
+      animation: none;
+    }
+    .cover-plate-in {
+      opacity: 1;
+    }
+    .hero-plate {
+      transform: scale(1);
+    }
+    .hero-plate:first-child {
+      opacity: 1;
+    }
+    .hero-mask > span {
+      transform: none;
+      filter: none;
+      opacity: 1;
+    }
+    .hero-settle {
+      opacity: 1;
+      transform: none;
+    }
+    .hero-grain::after {
+      display: none;
+    }
+  }
 }
